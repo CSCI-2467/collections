@@ -1,17 +1,20 @@
 # CSCI-2467 Unit 13 – Collections: Example Code
 
 Running example: **Campus IT Help Desk**. All code is original.
-Requires Java 17+ (records). Tested on OpenJDK 21.
+Requires Java 17+ (records). Maven is not required: the included Maven wrapper (`mvnw`) downloads Maven 3.9.16 on first use.
 
 ## Compile and run
 
+Use `./mvnw` on macOS/Linux, or `mvnw.cmd` on Windows.
+
 ```bash
-javac -d out *.java
-java -cp out TicketNotes          # replace with any class name below
+./mvnw compile                                   # compile everything into target/classes
+java -cp target/classes edu.cscc.TicketNotes     # replace with any class name below
+./mvnw test                                      # run the unit tests
 ```
 
-Single-file programs can also run directly: `java EnhancedForDemo.java`.
-`TriageQueue`, `CompareToTraps`, and `HelpDeskDay` depend on `SupportTicket.java`, so compile them together.
+All classes are in the `edu.cscc` package, so use the full name (`edu.cscc.TicketNotes`) when running.
+Maven compiles every file together, so `TriageQueue`, `CompareToTraps`, and `HelpDeskDay` find `SupportTicket` automatically.
 
 ## Slide-to-file map
 
